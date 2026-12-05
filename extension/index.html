@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>공유할 물건 고르기 · 담아봄</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="editor.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell">
+        <span class="brand"><span class="brand-mark" aria-hidden="true">▤</span>담아봄</span
+        ><span class="badge">내 장바구니에서 링크 하나로</span>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">SHARE YOUR CART</p>
+        <h1>어떤 물건을 나눌까요?</h1>
+        <p>공유할 상품만 골라주세요. 옵션과 수량을 함께 전달해요.</p>
+      </section>
+      <div id="local-notice" class="notice" hidden>
+        로컬 검증용 서버입니다. localhost 링크는 다른 사람의 PC에서 열리지 않습니다. 외부 공유용은
+        공개 HTTPS 서버 주소로 빌드해주세요.
+      </div>
+      <p id="status" class="status-line" role="status" aria-live="polite"></p>
+      <section id="result" class="card result" hidden>
+        <h2>공유 링크가 준비됐어요</h2>
+        <p>링크를 아는 누구나 7일 동안 상품 목록을 볼 수 있어요.</p>
+        <label>공유 주소<input id="share-url" readonly /></label>
+        <div class="actions">
+          <button id="copy-link">링크 복사</button
+          ><a id="open-link" class="button secondary" target="_blank" rel="noopener noreferrer"
+            >공유 페이지 확인</a
+          >
+        </div>
+      </section>
+      <div class="layout">
+        <section>
+          <div class="toolbar">
+            <h2 id="count">장바구니를 확인하는 중</h2>
+            <button id="refresh" class="secondary">다시 읽기</button>
+          </div>
+          <div id="errors" class="notice error" role="alert" hidden></div>
+          <label class="check-label"
+            ><input id="select-all" type="checkbox" checked />모든 상품 선택</label
+          >
+          <ul id="items" class="items"></ul>
+        </section>
+        <aside class="card aside">
+          <h2>공유 목록</h2>
+          <label
+            >목록 제목<input
+              id="title"
+              maxlength="80"
+              placeholder="예: 주말에 함께 살 물건"
+              value="함께 담고 싶은 물건"
+          /></label>
+          <hr class="divider" />
+          <p id="selection">선택한 상품 0개</p>
+          <p class="small muted">
+            공유 후 내 장바구니가 바뀌어도 이 목록은 그대로예요. 받는 사람은 쿠팡에서 직접 담아요.
+          </p>
+          <label class="check-label small"
+            ><input id="consent" type="checkbox" />선택 상품의 이름·옵션·수량·링크·이미지·표시
+            가격을 서버에 저장하고, 링크를 가진 사람에게 공개합니다.</label
+          ><button id="create" disabled>선택 상품 공유하기</button>
+          <p class="small muted" id="service"></p>
+          <a id="privacy" target="_blank" rel="noopener noreferrer">개인정보 처리 안내</a>
+        </aside>
+      </div>
+      <section class="card" style="margin-top: 32px">
+        <h2>내가 만든 링크</h2>
+        <p class="small muted">
+          이 브라우저에 저장된 기록입니다. 확장 프로그램을 삭제하면 링크 회수 권한을 잃을 수 있어요.
+        </p>
+        <div id="history"></div>
+      </section>
+    </main>
+    <footer class="footer"><div class="shell">담아봄은 쿠팡의 공식 서비스가 아닙니다.</div></footer>
+  </body>
+</html>

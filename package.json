@@ -1,0 +1,21 @@
+{
+  "name": "coupang-cart-share",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node --env-file-if-exists=.env --watch server/index.js",
+    "test": "node --test test/*.test.js",
+    "test:docker": "node scripts/test-docker.mjs",
+    "build": "node scripts/build.mjs && node scripts/verify-package.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12",
+    "prettier": "3.6.2"
+  }
+}

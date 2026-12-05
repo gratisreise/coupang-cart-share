@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "담아봄 - 쿠팡 장바구니 공유",
+  "version": "1.0.0",
+  "description": "선택한 쿠팡 장바구니 상품과 옵션을 링크로 공유합니다. 받는 사람은 설치 없이 PC Chrome에서 확인합니다.",
+  "minimum_chrome_version": "120",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://localhost/*"],
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "action": { "default_title": "담아봄으로 장바구니 공유" },
+  "options_page": "index.html",
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'" }
+}
